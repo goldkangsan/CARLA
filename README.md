@@ -1,12 +1,18 @@
-# CARLA driving-simulator pilots
+# Studying Alcohol-Related Changes in Driving Behavior with CARLA
 
-Four Logitech G29 driving scenarios from my KAIST Interactive Computing Laboratory (ICLab) internship work on simulator scenarios and event-level driving behavior (2025–2026). Each Python client runs a fixed route on a CARLA map and records driver inputs, vehicle state, and event markers to CSV.
+KAIST Interactive Computing Laboratory (ICLab) undergraduate research internship, 2025–2026. My contributions included implementing CARLA driving scenarios and defining event-level measures of driver behavior.
+
+## Research question and study design
+
+**How does alcohol consumption affect how the same driver responds to comparable road events?** A simulator makes it possible to repeat events such as a lead vehicle stopping or rain starting while recording exactly when the driver brakes, steers, signals, or operates the wipers.
+
+In the exploratory 2025 pilot, drivers completed the same simulator route in sober and alcohol conditions. The four routes in this repository document the broader scenario set developed for the project. They use a Logitech G29 wheel and pedals and log driver inputs, vehicle state, and event markers for analysis by driving task.
 
 ## Sub4 demo
 
 ![First-person Town05 driving footage with navigation guidance and a motorcycle ahead](media/sub4-town05-motorcycle.gif)
 
-An eight-second excerpt from the November 9, 2025 Sub4 run. The driver approaches the scripted motorcycle near the crosswalk in Town05.
+This eight-second excerpt from a November 9, 2025 Sub4 run shows the driver slowing and stopping behind a scripted motorcycle near a Town05 crosswalk. It illustrates the kind of road event used to study braking responses.
 
 ## Scenarios
 
@@ -18,6 +24,18 @@ An eight-second excerpt from the November 9, 2025 Sub4 run. The driver approache
 | [Sub4](Pilot_Sub4.py) | Town05 | A route with explicit ramp entry, highway exit, lane changes, and a scripted motorcycle braking event. |
 
 Start with **Sub4** for a route that adds highway entry and exit to the examples here. Sub1, Sub2, and Sub4 are based on the November standalone revisions.
+
+## Measurements and logs
+
+The study used vehicle telemetry to define measures for specific driving tasks.
+
+| Task | Example measures derived from telemetry |
+| --- | --- |
+| Respond to a lead vehicle stopping | Time from the event to brake onset, peak brake input, and following distance |
+| Keep or change lanes | Lateral deviation, steering variability, and the time between signaling and starting the maneuver |
+| Respond to rain | Wiper activation and its timing relative to the onset of rain |
+
+Each client writes a timestamped CSV to `Logs/` under the working directory. The clients target a nominal 15 Hz simulation-time grid. Use `simulation_timestamp` to align the logged inputs and vehicle state with event markers. Available fields vary by scenario.
 
 ## Run a client
 
@@ -31,10 +49,6 @@ python Pilot_Sub4.py --host 127.0.0.1 --port 2000
 ```
 
 Use the controls shown in the HUD for the practice sequence in Sub1, Sub2, and Sub4. Once the start prompt appears, press Enter to begin. Sub3 loads directly into its route.
-
-## Logs
-
-Each client writes a timestamped CSV to `Logs/` under the working directory. Columns vary by scenario and include steering, throttle, brake, vehicle motion, lane information, and event markers. The clients target a nominal 15 Hz simulation-time grid. Use `simulation_timestamp` to align inputs with event markers.
 
 ## Attribution
 

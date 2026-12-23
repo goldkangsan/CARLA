@@ -1,0 +1,10 @@
+# Logitech G29 example. Confirm the axis and button indices on your system.
+[G29 Racing Wheel]
+# Pygame joystick axes
+steering_wheel = 0
+throttle = 2
+brake = 3
+
+# Pygame joystick buttons
+reverse = 15
+handbrake = 2

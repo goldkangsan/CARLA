@@ -45,7 +45,6 @@ try:
     # CARLA agents 경로 찾기
     possible_paths = [
         carla_path,  # 현재 디렉토리 기준
-        '/home/somin/CARLA_0.9.14/PythonAPI/carla',  # 절대 경로
         os.path.join(os.path.expanduser('~'), 'CARLA_0.9.14', 'PythonAPI', 'carla'),
     ]
 
@@ -128,24 +127,10 @@ try:
     from agents.navigation.global_route_planner import GlobalRoutePlanner
     from agents.navigation.basic_agent import BasicAgent
     print("GlobalRoutePlanner가 성공적으로 import되었습니다.")
-except ImportError as e:
-    print(f"Import 오류: {e}")
-    print("현재 Python 경로:")
-    for path in sys.path:
-        print(f"  - {path}")
-
-    # 직접 경로 지정해서 다시 시도
-    carla_agents_path = '/home/somin/CARLA_0.9.14/PythonAPI/carla'
-    if carla_agents_path not in sys.path:
-        sys.path.insert(0, carla_agents_path)
-        try:
-            from agents.navigation.global_route_planner import GlobalRoutePlanner
-            from agents.navigation.basic_agent import BasicAgent
-            print("agents를 직접 경로로 import했습니다 (GRP/BasicAgent).")
-        except ImportError:
-            raise RuntimeError('agents 모듈을 찾을 수 없습니다. CARLA 설치를 확인하세요.')
-    else:
-        raise RuntimeError('agents 모듈을 찾을 수 없습니다.')
+except ImportError as exc:
+    raise RuntimeError(
+        "Install pygame and add CARLA PythonAPI/carla to PYTHONPATH for agents.navigation."
+    ) from exc
 
 try:
     import numpy as np
@@ -327,7 +312,7 @@ class World(object):
         # Acutal Vehicle Status Logging
         import csv, pathlib, datetime
 
-        log_dir = pathlib.Path('/home/somin/CARLA_0.9.14/Logs')
+        log_dir = pathlib.Path('./Logs')
         log_dir.mkdir(parents=True, exist_ok=True)
         csv_fp = log_dir / f'[sub3]_vehicle_data_{datetime.datetime.now():%Y%m%d_%H%M%S}.csv'
         self.csv_file = csv_fp.open('w', newline='')

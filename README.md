@@ -2,6 +2,12 @@
 
 Four Logitech G29 driving scenarios from my KAIST Interactive Computing Laboratory (ICLab) internship work on simulator scenarios and event-level driving behavior (2025–2026). Each Python client runs a fixed route on a CARLA map and records driver inputs, vehicle state, and event markers to CSV.
 
+## Sub4 demo
+
+![First-person Town05 driving footage with navigation guidance and a motorcycle ahead](media/sub4-town05-motorcycle.gif)
+
+An eight-second excerpt from the November 9, 2025 Sub4 run. The driver approaches the scripted motorcycle near the crosswalk in Town05.
+
 ## Scenarios
 
 | Client | Map | Driving events and tasks |

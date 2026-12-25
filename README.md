@@ -1,18 +1,25 @@
-# Studying Alcohol-Related Changes in Driving Behavior with CARLA
+# CARLA · Event-based driving behavior under sober and alcohol conditions
 
 KAIST Interactive Computing Laboratory (ICLab) undergraduate research internship, 2025–2026. My contributions included implementing CARLA driving scenarios and defining event-level measures of driver behavior.
 
-## Research question and study design
+[Scenarios](#scenarios) · [Measurements and logs](#measurements-and-logs) · [Run a client](#run-a-client) · [Pilot_Sub4 source](Pilot_Sub4.py)
 
-**How does alcohol consumption affect how the same driver responds to comparable road events?** A simulator makes it possible to repeat events such as a lead vehicle stopping or rain starting while recording exactly when the driver brakes, steers, signals, or operates the wipers.
-
-In the exploratory 2025 pilot, drivers completed the same simulator route in sober and alcohol conditions. The four routes in this repository document the broader scenario set developed for the project. They use a Logitech G29 wheel and pedals and log driver inputs, vehicle state, and event markers for analysis by driving task.
-
-## Sub4 demo
+The 2025 pilot compared how the same drivers responded to repeated events on the same route under sober and alcohol conditions. This repository contains four CARLA clients and a Logitech G29 configuration example. The clients record simulator events and driver responses. The repository documents the study protocol and instrumentation.
 
 ![First-person Town05 driving footage with navigation guidance and a motorcycle ahead](media/sub4-town05-motorcycle.gif)
 
-This eight-second excerpt from a November 9, 2025 Sub4 run shows the driver slowing and stopping behind a scripted motorcycle near a Town05 crosswalk. It illustrates the kind of road event used to study braking responses.
+*This eight-second excerpt from a November 9, 2025 Sub4 run shows the driver slowing and stopping behind a scripted motorcycle near a Town05 crosswalk.*
+
+## Study design
+
+| Component | Implementation |
+| --- | --- |
+| Comparison | Within-driver comparison across sober and alcohol conditions in the pilot |
+| Apparatus | CARLA driving simulator with a Logitech G29 wheel and pedals |
+| Tasks | Follow a lead vehicle, change lanes, and respond to rain |
+| Outcomes | Brake onset, headway, lane deviation, signaling, and wiper use |
+
+The four clients document the broader scenario set. The driver’s condition cannot be inferred from this clip.
 
 ## Scenarios
 
@@ -36,6 +43,18 @@ The study used vehicle telemetry to define measures for specific driving tasks.
 | Respond to rain | Wiper activation and its timing relative to the onset of rain |
 
 Each client writes a timestamped CSV to `Logs/` under the working directory. The clients target a nominal 15 Hz simulation-time grid. Use `simulation_timestamp` to align the logged inputs and vehicle state with event markers. Available fields vary by scenario.
+
+### Interpreting a stop event in Sub4
+
+In [Pilot_Sub4.py](Pilot_Sub4.py), the client sets `front_vehicle_stop` when the tracked vehicle's previous speed exceeds 2.0 m/s and its current speed falls below 0.3 m/s. This marks a **stop**, which can occur after the lead vehicle begins to brake.
+
+| Analysis step | CSV fields | Interpretation |
+| --- | --- | --- |
+| Identify the event | `front_vehicle_stop`, `lead_vehicle_id` | Verify the same vehicle is tracked on both sides of the event. |
+| Align samples | `simulation_timestamp` | Use simulation time to compare driver inputs around the event. |
+| Inspect the response | `brake`, `throttle`, `speed` | Check whether the driver was already braking when the marker appeared. |
+
+For latency from **brake onset**, define an onset criterion on the `lead_speed_ms` trace and report it with the driver's brake threshold. The stop marker alone does not identify when the driver first had reason to react.
 
 ## Run a client
 

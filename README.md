@@ -1,16 +1,24 @@
 # CARLA · Event-based driving behavior under sober and alcohol conditions
 
-KAIST Interactive Computing Laboratory (ICLab) undergraduate research internship, 2025–2026. My contributions included implementing CARLA driving scenarios and defining event-level measures of driver behavior.
+**[Watch Sub4 · 8 seconds](media/sub4-town05-motorcycle.gif)** · [All four scenarios](#scenarios) · [Study design](#study-design) · [Scenario code](Pilot_Sub4.py) · [Run locally](#run-a-client)
 
-[Scenarios](#scenarios) · [Measurements and logs](#measurements-and-logs) · [Run a client](#run-a-client) · [Pilot_Sub4 source](Pilot_Sub4.py)
+I built four CARLA scenarios for a pilot comparing the same drivers under sober and alcohol conditions. Watch the driver approach a motorcycle that stops near a crosswalk.
 
-The 2025 pilot compared how the same drivers responded to repeated events on the same route under sober and alcohol conditions. This repository contains four CARLA clients and a Logitech G29 configuration example. The clients record simulator events and driver responses. The repository documents the study protocol and instrumentation.
-
-![First-person Town05 driving footage with navigation guidance and a motorcycle ahead](media/sub4-town05-motorcycle.gif)
+<p align="center">
+  <a href="media/sub4-town05-motorcycle.gif"><img src="media/sub4-town05-motorcycle.gif" alt="Sub4. Driver approaching a stopped motorcycle in the CARLA pilot." width="100%"></a>
+</p>
 
 *This eight-second excerpt from a November 9, 2025 Sub4 run shows the driver slowing and stopping behind a scripted motorcycle near a Town05 crosswalk.*
 
+## Reading the stop event
+
+In [Sub4](Pilot_Sub4.py), the client marks `front_vehicle_stop` as the lead vehicle comes to a stop. The event marker is useful for aligning the logs, but the driver may already have started to brake. [Inspect the lead vehicle ID, speed trace and brake input](#measurements-and-logs) before calculating a response time.
+
 ## Study design
+
+KAIST Interactive Computing Laboratory (ICLab) undergraduate research internship, 2025–2026. My contributions included implementing CARLA driving scenarios and defining event-level measures of driver behavior.
+
+This repository contains four CARLA clients and a Logitech G29 configuration example.
 
 | Component | Implementation |
 | --- | --- |
@@ -57,6 +65,8 @@ In [Pilot_Sub4.py](Pilot_Sub4.py), the client sets `front_vehicle_stop` when the
 For latency from **brake onset**, define an onset criterion on the `lead_speed_ms` trace and report it with the driver's brake threshold. The stop marker alone does not identify when the driver first had reason to react.
 
 ## Run a client
+
+<kbd>Python</kbd> <kbd>CARLA</kbd> <kbd>Pygame</kbd>
 
 1. Start a CARLA server and install its matching Python client. The original clients targeted CARLA 0.9.14. Follow the [CARLA 0.9.14 setup guide](https://carla.readthedocs.io/en/0.9.14/start_quickstart/) and install `pygame`, `numpy`, `networkx`, and `shapely` for the clients and navigation agents.
 2. Add the server release's `PythonAPI/carla` directory to `PYTHONPATH` so Python can import `agents.navigation`.
